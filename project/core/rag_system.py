@@ -28,6 +28,12 @@ class RAGSystem:
             model=config.LLM_MODEL,
             temperature=config.LLM_TEMPERATURE,
             seed=config.LLM_SEED,
+
+			# 使用明确的本机地址连接Ollama
+            base_url="http://127.0.0.1:11434",
+
+			# 仅对这个模型客户端禁用自动代理配置
+            client_kwargs={"trust_env": False},
         )
         tools = ToolFactory(collection).create_tools()
         self.agent_graph = create_agent_graph(llm, tools)
